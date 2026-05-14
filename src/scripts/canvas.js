@@ -43,20 +43,22 @@ class CanvasEngine extends Engine {
       const r = particles[i];
       r.x -= r.dx;
       r.y -= r.dy;
+
       if (r.x + r.size < 0) r.dx *= -1;
       else if (r.y + r.size < 0) r.dy *= -1;
+
       if (r.x > this.width) r.dx *= -1;
       else if (r.y > this.height) r.dy *= -1;
+
       if (this.type === 'sprite') {
         if (this.sprite.complete) {
-          this.ctx.beginPath();
-          this.ctx.drawImage(this.sprite, r.x, r.y);
+          this.ctx.drawImage(this.sprite, ~~r.x, ~~r.y);
         }
       } else {
         this.ctx.beginPath();
-        this.ctx.arc(r.x, r.y, r.size, 0, 2 * Math.PI);
+        this.ctx.arc(~~r.x, ~~r.y, ~~r.size, 0, 2 * Math.PI);
         if (this.type === 'fill') this.ctx.fill();
-        if (this.type !== 'sprite') this.ctx.stroke();
+        this.ctx.stroke();
       }
     }
 
